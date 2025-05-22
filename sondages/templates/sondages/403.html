@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Accès refusé - Erreur 403</title>
+    <style>
+        /* Style général pour la page d'erreur */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #fff5f5;
+    color: #b71c1c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #d32f2f;
+}
+
+p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+a {
+    text-decoration: none;
+    background-color: #d32f2f;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+a:hover {
+    background-color: #b71c1c;
+}
+
+    </style>
+</head>
+<body>
+    <h1>🚫 Accès refusé</h1>
+    <p>Vous n'avez pas la permission de supprimer ce sondage.</p>
+    <a href="{% url 'sondages:index' %}">Retourner à la page des sondages</a>
+</body>
+</html>

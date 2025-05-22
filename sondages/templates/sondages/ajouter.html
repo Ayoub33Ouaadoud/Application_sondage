@@ -1,0 +1,120 @@
+<head>
+    <title>Ajouter un sondage</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        /* Style général */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fa;
+    padding: 20px;
+    margin: 0;
+    color: #333;
+}
+
+/* Conteneur du formulaire */
+form {
+    background: #ffffff;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Titres */
+h1, h3 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+/* Champs texte et zone de texte */
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* Boutons */
+button[type="submit"],
+button[type="button"] {
+    display: inline-block;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    margin-top: 10px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover,
+button[type="button"]:hover {
+    background-color: #2980b9;
+}
+
+/* Lien de retour */
+a {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    text-decoration: none;
+    color: #3498db;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    form {
+        padding: 20px;
+    }
+
+    h1, h3 {
+        font-size: 1.3em;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+    </style>
+</head>
+<body>
+    <form method="post">
+        <h1>Ajouter un nouveau sondage</h1>
+        {% csrf_token %}
+        {{ question_form.as_p }}
+        <h3>Options de réponse :</h3>
+        <div id="options">
+            <input type="text" name="choix_text" placeholder="Option 1" required>
+            <input type="text" name="choix_text" placeholder="Option 2" required>
+            <button type="button" onclick="ajouterOption()">Ajouter une autre option</button>
+        </div>
+        <button type="submit">Créer le sondage</button>
+    </form>
+
+    <a href="{% url 'sondages:index' %}">← Retour à la liste</a>
+
+    <script>
+    function ajouterOption() {
+        const container = document.getElementById('options');
+        const input = document.createElement('input');
+        input.type = "text";
+        input.name = "choix_text";
+        input.placeholder = "Nouvelle option";
+        container.insertBefore(input, container.lastElementChild);
+    }
+    </script>
+</body>

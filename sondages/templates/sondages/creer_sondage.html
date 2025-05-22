@@ -1,0 +1,96 @@
+<h2>Créer un nouveau sondage</h2>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<form method="post">
+    {% csrf_token %}
+    <label for="titre">Titre :</label>
+    <input type="text" name="titre" required>
+    <label for="description">Description :</label>
+    <textarea name="description" required></textarea>
+    <button type="submit">Créer</button>
+</form>
+<style>
+    body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* Container du formulaire */
+form {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Titre principal */
+h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 25px;
+}
+
+/* Étiquettes */
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Champs de texte */
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* Zone de texte */
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Bouton */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    background-color: #1976d2;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #1565c0;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    body {
+        padding: 20px;
+    }
+
+    form {
+        padding: 25px;
+    }
+}
+</style>
